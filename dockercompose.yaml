@@ -1,0 +1,16 @@
+services:
+  ansible:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: ansible-controller
+
+    volumes:
+      - ./:/project
+      - ./aws_keys:/root/.ssh:ro
+
+    working_dir: /project/ansible
+
+    stdin_open: true
+    tty: true

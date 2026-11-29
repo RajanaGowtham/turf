@@ -1,0 +1,10 @@
+.env
+*.pem
+aws_keys/
+aws-keys/
+ansible/
+.git/
+__pycache__/
+*.pyc
+venv/
+.venv/

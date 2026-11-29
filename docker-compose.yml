@@ -1,0 +1,21 @@
+services:
+  web:
+    build: .
+    container_name: turf-booking-app
+    ports:
+      - "5000:5000"
+    environment:
+      MONGO_URI: mongodb://mongodb:27017/turfbooking
+    depends_on:
+      - mongodb
+
+  mongodb:
+    image: mongo:7
+    container_name: turf-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+volumes:
+  mongodb_data:

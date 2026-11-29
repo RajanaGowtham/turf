@@ -1,0 +1,27 @@
+---
+- name: Configure Turf Booking Server
+  hosts: turf_servers
+  become: yes
+
+  tasks:
+
+    - name: Check server connectivity
+      ping:
+
+    - name: Update Ubuntu packages
+      apt:
+        update_cache: yes
+
+    - name: Install required packages
+      apt:
+        name:
+          - docker.io
+          - git
+          - python3
+        state: present
+
+    - name: Start Docker service
+      service:
+        name: docker
+        state: started
+        enabled: yes
